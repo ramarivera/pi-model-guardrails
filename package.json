@@ -22,7 +22,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "check": "biome check . && tsc --noEmit",
+    "check": "biome check . && tsc --noEmit && effect-tsgo tsc --noEmit",
     "format": "biome format --write .",
     "lint": "biome lint .",
     "test": "tsx --test test/**/*.test.ts",
@@ -48,6 +48,7 @@
     "@biomejs/biome": "^2.4.14",
     "@earendil-works/pi-ai": "*",
     "@earendil-works/pi-coding-agent": "*",
+    "@effect/tsgo": "0.80.0",
     "@types/node": "^24.0.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.0"

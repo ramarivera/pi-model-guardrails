@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { appendFile, mkdir } from "node:fs/promises";
 import { dirname, isAbsolute, join } from "node:path";
-import { Effect, Schema } from "effect";
+import { Console, Effect, Schema } from "effect";
 import type { GuardrailsObservabilityConfig } from "./types.ts";
 
 export class GuardrailsTelemetryWriteError extends Schema.TaggedError<GuardrailsTelemetryWriteError>()(
@@ -97,9 +97,7 @@ export function createTelemetry(
     await Effect.runPromise(
       writeTelemetryEvent(logFile, full).pipe(
         Effect.catchAll((error) =>
-          Effect.sync(() => {
-            console.warn("[guardrails] telemetry write failed:", error);
-          }),
+          Console.warn("[guardrails] telemetry write failed:", error),
         ),
       ),
     );
